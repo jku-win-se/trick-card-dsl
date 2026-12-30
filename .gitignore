@@ -1,0 +1,12 @@
+# Compiled UI classes
+ui/bin/
+*.class
+
+# Local XMI saves
+saves/
+TrickCardDSL_state_*.xmi
+temp_*.xmi
+
+# Operating system files
+.DS_Store
+Thumbs.db

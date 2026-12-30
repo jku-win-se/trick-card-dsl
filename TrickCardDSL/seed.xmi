@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tcDSL:Game xmlns:tcDSL="http://se.jku.at/tcDSL" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xsi:schemaLocation="http://se.jku.at/tcDSL TrickCardDSL.ecore" gameDefinition="Tarock_20_Rufen.xmi#/" doubleRoundsRemaining="0">
+  <players xmi:id="mp1" name="Alice" seat="North"><hand /></players>
+  <players xmi:id="mp2" name="Bob" seat="East"><hand /></players>
+  <players xmi:id="mp3" name="Charlie" seat="South"><hand /></players>
+  <players xmi:id="mp4" name="Diana" seat="West"><hand /></players>
+  <score>
+    <scores player="mp1" score="0" />
+    <scores player="mp2" score="0" />
+    <scores player="mp3" score="0" />
+    <scores player="mp4" score="0" />
+  </score>
+</tcDSL:Game>

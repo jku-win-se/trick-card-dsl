@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrickCardDSL — Zwanzigerrufen Interactive Henshin Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="game-title">Zwanzigerrufen</h1>
+        <span class="subtitle">TrickCardDSL Henshin Graph Transformation Engine</span>
+      </div>
+      <div class="header-center">
+        <div class="phase-badge" id="phaseBadge">SETUP</div>
+        <div class="step-badge" id="stepBadge">Initial Seating</div>
+        <div class="round-badge" id="roundBadge">Round 1</div>
+        <div class="doubled-badge hidden" id="doubledBadge">DOUBLED</div>
+      </div>
+      <div class="header-right">
+        <button id="btnNew" class="btn btn-secondary" title="Reset match to fresh initial state">New Match</button>
+        <button id="btnUndo" class="btn btn-secondary" title="Revert last Henshin transformation">Undo (<span id="undoCount">0</span>)</button>
+        <button id="btnLoadModal" class="btn btn-secondary" title="Load scenario XMI">Scenarios</button>
+        <button id="btnSave" class="btn btn-secondary" title="Save current state to XMI">Save XMI</button>
+        <button id="btnRefresh" class="btn btn-icon" title="Refresh state">&#x21bb;</button>
+      </div>
+    </header>
+
+    <!-- Scoreboard Bar -->
+    <div class="scoreboard-bar" id="scoreboardBar">
+      <div class="score-title">Match Scores:</div>
+      <div class="score-chips" id="scoreChips">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Doubled Round Banner -->
+    <div class="doubled-round-banner hidden" id="doubledRoundBanner">
+      <span class="doubled-icon">&#x26A0;</span>
+      <span class="doubled-text" id="doubledRoundReason"></span>
+    </div>
+
+    <!-- Main Workspace: Table + Side Panel -->
+    <main class="main-layout">
+      <!-- Felt Card Table Area -->
+      <div class="table-container">
+        <div class="card-table">
+          <!-- North Seat (Top) -->
+          <div class="seat seat-north" id="seatNorth">
+            <div class="player-badge">
+              <span class="seat-pos">North</span>
+              <span class="player-name">Alice</span>
+              <span class="team-tag"></span>
+              <span class="dealer-tag">D</span>
+              <span class="tricks-tag">0 tricks</span>
+            </div>
+            <div class="hand-cards"></div>
+          </div>
+
+          <!-- West Seat (Left) -->
+          <div class="seat seat-west" id="seatWest">
+            <div class="player-badge">
+              <span class="seat-pos">West</span>
+              <span class="player-name">Diana</span>
+              <span class="team-tag"></span>
+              <span class="dealer-tag">D</span>
+              <span class="tricks-tag">0 tricks</span>
+            </div>
+            <div class="hand-cards"></div>
+          </div>
+
+          <!-- Table Center: Current Trick & Contract Info -->
+          <div class="table-center">
+            <!-- Center Felt Canvas -->
+            <div class="felt-surface">
+              <div class="trick-header">
+                <span class="trick-num" id="trickNum">Trick 1 / 10</span>
+                <button id="btnToggleCenterView" class="btn-felt-toggle hidden">Show Scores</button>
+                <span class="led-suit" id="ledSuit">Led Suit: &mdash;</span>
+              </div>
+
+              <!-- Compass layout of 4 played cards in the trick -->
+              <div class="trick-carpet" id="trickCarpet">
+                <div class="trick-card-slot slot-north" id="trickCardNorth"></div>
+                <div class="trick-card-slot slot-west" id="trickCardWest"></div>
+                <div class="trick-card-slot slot-east" id="trickCardEast"></div>
+                <div class="trick-card-slot slot-south" id="trickCardSouth"></div>
+              </div>
+
+              <div class="trick-status" id="trickStatus">Waiting to deal cards...</div>
+
+              <!-- Round Score Breakdown Panel -->
+              <div class="round-score-panel hidden" id="roundScorePanel">
+                <div class="score-panel-title">Round Score Breakdown</div>
+                <div class="score-teams-summary" id="scoreTeamsSummary"></div>
+                <div class="score-bonuses-summary" id="scoreBonusesSummary"></div>
+                <div class="score-results-summary" id="scoreResultsSummary"></div>
+              </div>
+            </div>
+
+            <!-- Contract & Auction Summary Bar -->
+            <div class="contract-summary" id="contractSummary">
+              <div class="summary-item">
+                <span class="lbl">Contract:</span>
+                <span class="val" id="valContract">None</span>
+              </div>
+              <div class="summary-item">
+                <span class="lbl">High Bid:</span>
+                <span class="val" id="valHighBid">&mdash;</span>
+              </div>
+              <div class="summary-item">
+                <span class="lbl">Multiplier:</span>
+                <span class="val" id="valMultiplier">1x</span>
+              </div>
+              <div class="summary-item">
+                <span class="lbl">Announcements:</span>
+                <span class="val" id="valAnnouncements">None</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- East Seat (Right) -->
+          <div class="seat seat-east" id="seatEast">
+            <div class="player-badge">
+              <span class="seat-pos">East</span>
+              <span class="player-name">Bob</span>
+              <span class="team-tag"></span>
+              <span class="dealer-tag">D</span>
+              <span class="tricks-tag">0 tricks</span>
+            </div>
+            <div class="hand-cards"></div>
+          </div>
+
+          <!-- South Seat (Bottom - Forehand/User) -->
+          <div class="seat seat-south" id="seatSouth">
+            <div class="player-badge">
+              <span class="seat-pos">South</span>
+              <span class="player-name">Charlie</span>
+              <span class="team-tag"></span>
+              <span class="dealer-tag">D</span>
+              <span class="tricks-tag">0 tricks</span>
+            </div>
+            <div class="hand-cards"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Action & Transformation Panel -->
+      <aside class="action-panel">
+        <div class="panel-header">
+          <h2>Allowed Henshin Rules</h2>
+          <span class="phase-indicator" id="actionPhaseIndicator">Phase: SETUP</span>
+        </div>
+        <div class="rules-filter-toggle">
+          <button id="btnFilterMain" class="filter-tab active" type="button">Main Rules</button>
+          <button id="btnFilterAdvanced" class="filter-tab" type="button">Advanced / Step Rules</button>
+        </div>
+        <div class="panel-info">
+          Only rules matching both metamodel phase invariants and current graph pattern bindings are displayed.
+        </div>
+
+        <!-- Action Categories Container -->
+        <div class="action-groups" id="actionGroups">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Applied History Log -->
+        <div class="history-section">
+          <div class="history-title">Transformation History (<span id="historyCount">0</span>)</div>
+          <div class="history-list" id="historyList">
+            <div class="history-empty">No rules applied yet.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Scenarios Modal -->
+    <div class="modal hidden" id="scenarioModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Load Game Scenario</h3>
+          <button class="modal-close" id="btnCloseModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Load the published fresh-match seed, or enter a custom XMI path:</p>
+          <div class="preset-buttons">
+            <button class="btn btn-preset" data-path="TrickCardDSL/seed.xmi">
+              <strong>Fresh Match Seed</strong>
+              <span>Alice, Bob, Charlie, Diana, scores 0, ready to deal</span>
+            </button>
+          </div>
+          <div class="custom-path-box">
+            <label for="customPathInput">Or enter custom relative/absolute XMI file path:</label>
+            <div class="input-row">
+              <input type="text" id="customPathInput" placeholder="path/to/game.xmi" />
+              <button id="btnCustomLoad" class="btn btn-primary">Load</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

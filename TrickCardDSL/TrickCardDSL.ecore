@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="tcDSL" nsURI="http://se.jku.at/tcDSL" nsPrefix="tcDSL">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EEnum" name="AllegianceEnum">
+    <eLiterals name="with" literal="with"/>
+    <eLiterals name="against" value="1" literal="against"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="TeamFormingEnum">
+    <eLiterals name="static" literal="static"/>
+    <eLiterals name="dynamic" value="1" literal="dynamic"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="HandConditionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mandatoryRedealCondition"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="optionalRedealCondition"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="sameDealerOnRedeal"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SpecialTrickRule">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="participatingCards" upperBound="-1"
+        eType="#//CardDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="winningCard" lowerBound="1"
+        eType="#//CardDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="disabledBonuses" upperBound="-1"
+        eType="#//BonusDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BonusEvaluation">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bonus" lowerBound="1"
+        eType="#//BonusDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="beneficiaryTeam"
+        eType="#//Team"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="beneficiaryPlayer"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="awardedGamePoints"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TrickCardGameDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numberOfPlayers" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="teamForming" eType="#//TeamFormingEnum"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="deckdefinition" lowerBound="1"
+        eType="#//DeckDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="contract" upperBound="-1"
+        eType="#//ContractDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bonus" upperBound="-1"
+        eType="#//BonusDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ruleset" upperBound="-1"
+        eType="#//RuleSetDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gameflow" upperBound="-1"
+        eType="#//RoundDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="scoringdefinition" lowerBound="1"
+        eType="#//ScoringDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="carddistributiondefinition"
+        lowerBound="1" eType="#//CardDistributionDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="responsedefinition" upperBound="-1"
+        eType="#//ResponseDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="handCondition"
+        eType="#//HandConditionDefinition" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="DeckDefinition">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="DeckPointsSumToTotal"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="DeckPointsSumToTotal" value="self.cards->collect(points)->sum() = self.totalCardPoints"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="cards" lowerBound="1" upperBound="-1"
+        eType="#//CardDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="suits" lowerBound="1" upperBound="-1"
+        eType="#//SuitDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numberOfCards" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="isTrump" eType="#//SuitDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="totalCardPoints"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CardDefinition">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="suit" lowerBound="1" eType="#//SuitDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="trickOrder" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="points" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="SuitDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ContractDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="scorePoints" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="precondition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="winningCondition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="bidRank" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="requiresPartnerCall" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="disablesTrump" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fallbackContract" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="soloistSettlement" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="contractRuleSet"
+        eType="#//RuleSetDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="disabledBonuses" upperBound="-1"
+        eType="#//BonusDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BonusDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="precondition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="winningCondition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="unannouncedPoints" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="announcedPoints" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="announceable" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cancelsOtherTrickBonuses" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="failedAnnouncementAwardsOpponent" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numberOfDoubleRounds" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RuleSetDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mustFollowSuit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mustOvertake" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="clockwiseDirection" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="trumpIsDynamic" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mustTrumpWhenVoid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="forehandMustOpen" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mustLeadPlainSuitWhenPossible" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mustLeadTrumpWhenPossible" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="consecutivePassesToEndAuction" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="specialTrickRules" upperBound="-1"
+        eType="#//SpecialTrickRule" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RoundDefinition">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="phases" upperBound="-1"
+        eType="#//PhaseDefinition" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StepDefinition">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="action" upperBound="-1"
+        eType="#//ActionDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ActionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Player">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="hand" lowerBound="1" eType="#//Hand"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="seat" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="matchPlayer" upperBound="-1"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="nextCounterClockwise" eType="#//Player"
+        eOpposite="#//Player/nextClockwise"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="nextClockwise" eType="#//Player"
+        eOpposite="#//Player/nextCounterClockwise"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dealtCards" upperBound="-1"
+        eType="#//CardDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Round">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="ResultsSumToDeckTotal FortyUniqueCardsPlayed ZeroSumRoundSettlement SettledHandsEmptyAndDealtComplete"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="ResultsSumToDeckTotal" value="self.settled implies self.result->collect(points)->sum() = 88"/>
+      <details key="FortyUniqueCardsPlayed" value="self.settled implies self.tricks.playedcard->collect(card.carddefinition)->asSet()->size() = 40"/>
+      <details key="ZeroSumRoundSettlement" value="self.settled implies self.result->collect(gamePointsDelta)->sum() = 0"/>
+      <details key="SettledHandsEmptyAndDealtComplete" value="self.settled implies self.player->forAll(p | p.hand.card->isEmpty() and p.dealtCards->size() = 10)"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="player" upperBound="-1"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="talon"
+        eType="#//Talon" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="stock"
+        eType="#//Stock" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="phase" eType="#//PhaseDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="step" eType="#//StepDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="tricks" upperBound="-1"
+        eType="#//Trick" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="announcements" upperBound="-1"
+        eType="#//Announcement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="isTrump" eType="#//SuitDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bid" upperBound="-1"
+        eType="#//Bid" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="winningBid"
+        eType="#//Bid"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="currentBid"
+        eType="#//Bid"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="deck" eType="#//Deck"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="dealer" lowerBound="1"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="result" upperBound="-1"
+        eType="#//Result" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="team" upperBound="-1" eType="#//Team"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="number" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isDoubledRound" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bonusEvaluations" upperBound="-1"
+        eType="#//BonusEvaluation" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="activePlayer" eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="highBid" eType="#//Bid"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="consecutivePasses" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="settled" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Hand">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="card" upperBound="-1" eType="#//Card"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Game">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gamesession" upperBound="-1"
+        eType="#//Round" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="score" lowerBound="1" eType="#//ScoreBoard"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="team" upperBound="-1" eType="#//Team"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="gameDefinition" lowerBound="1"
+        eType="#//TrickCardGameDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="players" upperBound="-1"
+        eType="#//Player" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="doubleRoundsRemaining" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Card">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="carddefinition" eType="#//CardDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ScoringDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="totalDeckPoints" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultWinThreshold" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="zeroSumSettlement" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Stock">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="card" upperBound="-1" eType="#//Card"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Talon">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="card" upperBound="-1" eType="#//Card"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TalonDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="talonSize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="StockDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="stockSize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ScoreBoard">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="scores" upperBound="-1"
+        eType="#//Score" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PhaseDefinition">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="stepdefinition" upperBound="-1"
+        eType="#//StepDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ruleset" upperBound="-1"
+        eType="#//RuleSetDefinition" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Team">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="members" upperBound="-1"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Trick">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="FourCardsPerTrick NextTrickLeaderIsPreviousWinner"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="FourCardsPerTrick" value="self.resolved implies self.playedcard->size() = 4"/>
+      <details key="NextTrickLeaderIsPreviousWinner" value="self.resolved implies (let round = self.eContainer().oclAsType(Round) in let idx = round.tricks->indexOf(self) in idx &lt; round.tricks->size() implies round.tricks->at(idx + 1).leader = self.winner)"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="leader" lowerBound="1"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="winner"
+        eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="playedcard" upperBound="-1"
+        eType="#//PlayedCard" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="number" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ledSuit" eType="#//SuitDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resolved" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="PlayedCard">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="card" lowerBound="1" eType="#//Card"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="player" eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="playOrder" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="pointsTallied" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="CardDistributionDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cardsPerPlayer" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numberOfCardsPerRound" upperBound="-1"
+        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="supportsCutting" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="supportsKnocking" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="knockRoundPacketSizes" upperBound="-1"
+        unique="false" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="talondefinition"
+        eType="#//TalonDefinition" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="stockdefinition"
+        eType="#//StockDefinition" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Announcement">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="player" eType="#//Player"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Score">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="team" eType="#//Team"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="player" eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="score" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Bid">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="player" eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="contract" eType="#//ContractDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="calledCard" eType="#//CardDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isPass" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Deck">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="card" upperBound="-1" eType="#//Card"
+        containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BonusAnnouncement" eSuperTypes="#//Announcement">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="DagegenImpliesKontra"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="DagegenImpliesKontra" value="self.allegiance = AllegianceEnum::against implies Round.allInstances()->exists(r | r.announcements->includes(self) and r.announcements->exists(a | a.oclIsKindOf(ResponseAnnouncement) and a.oclAsType(ResponseAnnouncement).response.name = 'Kontra' and (a.oclAsType(ResponseAnnouncement).targetBonus = self or a.oclAsType(ResponseAnnouncement).targetBid = r.winningBid)))"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="bonus" eType="#//BonusDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="allegiance" eType="#//AllegianceEnum"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ResponseDefinition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="value" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="isFactor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="responseToResponse" eType="#//ResponseDefinition"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ResponseAnnouncement" eSuperTypes="#//Announcement">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="ExactlyOneEscalationTarget"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="ExactlyOneEscalationTarget" value="(not self.targetBid.oclIsUndefined() and self.targetBonus.oclIsUndefined()) or (self.targetBid.oclIsUndefined() and not self.targetBonus.oclIsUndefined())"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="response" eType="#//ResponseDefinition"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="targetBid" eType="#//Bid"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="targetBonus" eType="#//BonusAnnouncement"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Result">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="points" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="player" eType="#//Player"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="team" eType="#//Team"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="gamePointsDelta" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+</ecore:EPackage>

@@ -1,0 +1,34 @@
+TrickCardDSL
+Copyright 2026 Johannes Kepler University Linz, Institute for Business Informatics – Software Engineering
+
+This product includes software developed at
+Johannes Kepler University Linz, Institute for Business Informatics – Software Engineering.
+
+This distribution redistributes the following third-party libraries in lib/:
+
+Eclipse Modeling Framework (EMF)
+  org.eclipse.emf.common_2.30.0.jar
+  org.eclipse.emf.ecore_2.36.0.jar
+  org.eclipse.emf.ecore.xmi_2.37.0.jar
+  License: Eclipse Public License 2.0
+  https://www.eclipse.org/legal/epl-2.0/
+
+Eclipse Henshin
+  org.eclipse.emf.henshin.interpreter_1.8.0.202302121604.jar
+  org.eclipse.emf.henshin.model_1.8.0.202302121604.jar
+  License: Eclipse Public License 1.0
+  https://www.eclipse.org/legal/epl-v10.html
+
+ASM
+  asm-9.5.jar
+  asm-commons-9.5.jar
+  asm-tree-9.5.jar
+  asm-util-9.5.jar
+  License: BSD 3-Clause
+  Copyright (c) 2000-2011 INRIA, France Telecom
+  All rights reserved.
+
+OpenJDK Nashorn
+  nashorn-core-15.4.jar
+  License: GNU General Public License, version 2, with the Classpath Exception
+  https://openjdk.org/legal/gplv2+ce.html

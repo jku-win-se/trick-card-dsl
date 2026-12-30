@@ -1,0 +1,10 @@
+services:
+  zwanzigerrufen-game:
+    build: .
+    image: trickcarddsl-zwanzigerrufen:latest
+    container_name: zwanzigerrufen-game
+    ports:
+      - "${BIND_ADDR:-0.0.0.0}:${PORT:-8765}:8765"
+    volumes:
+      - ./saves:/app/saves
+    restart: unless-stopped

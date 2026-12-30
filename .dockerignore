@@ -1,0 +1,12 @@
+.git
+.gitignore
+ui/bin
+saves
+*.class
+.DS_Store
+Thumbs.db
+README.md
+NOTICE
+LICENSE
+run-game.sh
+run-game.bat

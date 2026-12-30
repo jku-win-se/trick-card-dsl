@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tcDSL:TrickCardGameDefinition xmlns:tcDSL="http://se.jku.at/tcDSL" xmlns:xmi="http://www.omg.org/XMI" xmi:version="2.0" name="20er Rufen" numberOfPlayers="4" teamForming="dynamic">
+  <deckdefinition name="20er Rufen deck" numberOfCards="40" isTrump="//@deckdefinition/@suits.0" totalCardPoints="88">
+    <cards suit="//@deckdefinition/@suits.0" name="Sküs" trickOrder="22" points="5" />
+    <cards suit="//@deckdefinition/@suits.0" name="XXI" trickOrder="21" points="5" />
+    <cards suit="//@deckdefinition/@suits.0" name="XX" trickOrder="20" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XIX" trickOrder="19" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XVIII" trickOrder="18" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XVII" trickOrder="17" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XVI" trickOrder="16" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XV" trickOrder="15" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XIV" trickOrder="14" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XIII" trickOrder="13" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XII" trickOrder="12" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="XI" trickOrder="11" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="X" trickOrder="10" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="IX" trickOrder="9" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="VIII" trickOrder="8" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="VII" trickOrder="7" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="VI" trickOrder="6" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="V" trickOrder="5" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="IV" trickOrder="4" points="1" />
+    <cards suit="//@deckdefinition/@suits.0" name="I (Pagat)" trickOrder="1" points="5" />
+    <cards suit="//@deckdefinition/@suits.1" name="King" trickOrder="5" points="5" />
+    <cards suit="//@deckdefinition/@suits.1" name="Queen" trickOrder="4" points="4" />
+    <cards suit="//@deckdefinition/@suits.1" name="Knight" trickOrder="3" points="3" />
+    <cards suit="//@deckdefinition/@suits.1" name="Jack" trickOrder="2" points="2" />
+    <cards suit="//@deckdefinition/@suits.1" name="1" trickOrder="1" />
+    <cards suit="//@deckdefinition/@suits.2" name="King" trickOrder="5" points="5" />
+    <cards suit="//@deckdefinition/@suits.2" name="Queen" trickOrder="4" points="4" />
+    <cards suit="//@deckdefinition/@suits.2" name="Knight" trickOrder="3" points="3" />
+    <cards suit="//@deckdefinition/@suits.2" name="Jack" trickOrder="2" points="2" />
+    <cards suit="//@deckdefinition/@suits.2" name="1" trickOrder="1" />
+    <cards suit="//@deckdefinition/@suits.3" name="King" trickOrder="5" points="5" />
+    <cards suit="//@deckdefinition/@suits.3" name="Queen" trickOrder="4" points="4" />
+    <cards suit="//@deckdefinition/@suits.3" name="Knight" trickOrder="3" points="3" />
+    <cards suit="//@deckdefinition/@suits.3" name="Jack" trickOrder="2" points="2" />
+    <cards suit="//@deckdefinition/@suits.3" name="10" trickOrder="1" />
+    <cards suit="//@deckdefinition/@suits.4" name="King" trickOrder="5" points="5" />
+    <cards suit="//@deckdefinition/@suits.4" name="Queen" trickOrder="4" points="4" />
+    <cards suit="//@deckdefinition/@suits.4" name="Knight" trickOrder="3" points="3" />
+    <cards suit="//@deckdefinition/@suits.4" name="Jack" trickOrder="2" points="2" />
+    <cards suit="//@deckdefinition/@suits.4" name="10" trickOrder="1" />
+    <suits name="Tarock" />
+    <suits name="Hearts" />
+    <suits name="Diamonds" />
+    <suits name="Clubs" />
+    <suits name="Spades" />
+  </deckdefinition>
+  <contract name="Call" scorePoints="1" winningCondition="Declarer calls a secret partner; the pair must capture more than 44 of 88 card points (45-point threshold)." bidRank="1" requiresPartnerCall="true" fallbackContract="true" soloistSettlement="false" precondition="Callable Tarocks are XX, XIX, XVIII, XVII, XVI. If the declarer holds every callable Tarock, play falls back to Solo. Partner call is required. Victory requires at least 45 card points. Bonus multiplier is 1." />
+  <contract name="Solo" scorePoints="4" winningCondition="Declarer plays alone with Tarocks as trumps and must capture at least 45 card points." bidRank="3" requiresPartnerCall="false" soloistSettlement="true" precondition="Declarer plays alone. Victory requires at least 45 card points. Bonus multiplier is 2." />
+  <contract name="No-Trump (Farberl)" scorePoints="4" winningCondition="Declarer plays alone; Tarocks are not trumps; must capture at least 45 card points." bidRank="2" requiresPartnerCall="false" disablesTrump="true" soloistSettlement="true" precondition="Declarer must hold at least 5 plain-suit cards and must lead a plain suit when possible. Victory requires at least 45 card points. Pagat Ultimo, Trull, and Mondfang are disabled." disabledBonuses="//@bonus.1 //@bonus.3 //@bonus.5" />
+  <bonus name="Absolute" precondition="Announced during the auction, or scored silently during trick play." winningCondition="A team wins the hand while its opponents have scored no more than 32 card points. May be announced; an announced Absolute is worth double. If announced and not achieved, it scores for the opposing team." unannouncedPoints="1" announcedPoints="2" announceable="true" failedAnnouncementAwardsOpponent="true" />
+  <bonus name="Pagat Ultimo" precondition="The announcing or silently attempting side must hold I (Pagat). Timing is auction announcement or silent last-trick attempt." winningCondition="Win the last trick with the Pagat (Tarock I). It may be announced for double points. If announced and unsuccessful, it scores for the opposing team. In this ruleset, a silently attempted Pagat Ultimo can also count as lost if the Pagat is played and beaten in the last trick (silent loss penalty 1)." unannouncedPoints="1" announcedPoints="2" announceable="true" failedAnnouncementAwardsOpponent="true" />
+  <bonus name="Valat" precondition="Announced during the auction, or scored silently during trick play. Requires winning all ten tricks." winningCondition="Win all ten tricks. May be announced. In the cited ruleset, Valat is worth 6 times the game value unannounced, or 12 times the game value when announced; confirm the multiplier with the table before play." unannouncedPoints="6" announcedPoints="12" announceable="true" failedAnnouncementAwardsOpponent="true" cancelsOtherTrickBonuses="true" />
+  <bonus name="Trull" precondition="Evaluated on the opening hand. Required cards: Sküs, Mond (XXI), and Pagat (I)." winningCondition="A team holds the Sküs, Mond (XXI), and Pagat (I) together in its initial hand. This is a card-holding bonus, not a requirement to capture all three in tricks." unannouncedPoints="1" announceable="false" />
+  <bonus name="Four Kings" precondition="Evaluated on the opening hand. Required cards: all four Kings." winningCondition="A team holds all four Kings together in its initial hand." unannouncedPoints="2" announceable="false" />
+  <bonus name="Mondfang" precondition="Trick-capture event: Sküs capturing Mond (XXI)." winningCondition="The Sküs captures the opponent's Mond (Tarock XXI) in a trick. In the cited Zwanzigerrufen ruleset, this is worth 1 point. Some groups also play a double round after a Mondfang." unannouncedPoints="1" announceable="false" numberOfDoubleRounds="4" />
+  <ruleset mustFollowSuit="true" mustTrumpWhenVoid="true" mustOvertake="false" clockwiseDirection="false" trumpIsDynamic="false" forehandMustOpen="true" mustLeadPlainSuitWhenPossible="false" mustLeadTrumpWhenPossible="false" consecutivePassesToEndAuction="3">
+    <specialTrickRules name="Märchenstich" participatingCards="//@deckdefinition/@cards.0 //@deckdefinition/@cards.1 //@deckdefinition/@cards.19" winningCard="//@deckdefinition/@cards.19" disabledBonuses="//@bonus.5" />
+  </ruleset>
+  <gameflow>
+    <phases name="Bidding">
+      <stepdefinition name="Choose contract and declarer">
+        <action name="Forehand begins with Call; players may bid higher or pass; forehand may hold an opponent's bid." />
+      </stepdefinition>
+    </phases>
+    <phases name="Play">
+      <stepdefinition name="Play ten tricks">
+        <action name="Deal ten cards to each player; play counter-clockwise; resolve tricks using the chosen contract." />
+      </stepdefinition>
+    </phases>
+    <phases name="Scoring">
+      <stepdefinition name="Score hand">
+        <action name="Apply contract result and score card points and any applicable bonuses." />
+      </stepdefinition>
+    </phases>
+  </gameflow>
+  <scoringdefinition totalDeckPoints="88" defaultWinThreshold="45" zeroSumSettlement="true" />
+  <carddistributiondefinition cardsPerPlayer="10" supportsCutting="true" supportsKnocking="true" knockRoundPacketSizes="10">
+    <numberOfCardsPerRound>5</numberOfCardsPerRound>
+    <numberOfCardsPerRound>5</numberOfCardsPerRound>
+  </carddistributiondefinition>
+  <responsedefinition name="Kontra" value="2" isFactor="true" />
+  <responsedefinition name="Rekontra" value="4" isFactor="true" responseToResponse="//@responsedefinition.0" />
+  <responsedefinition name="Supre" value="8" isFactor="true" responseToResponse="//@responsedefinition.1" />
+  <responsedefinition name="Resupre" value="16" isFactor="true" responseToResponse="//@responsedefinition.2" />
+  <handCondition mandatoryRedealCondition="fewer than 1 Tarock in the dealt hand" optionalRedealCondition="exactly one Trull honor among Sküs, XXI, Pagat" sameDealerOnRedeal="true" />
+</tcDSL:TrickCardGameDefinition>
